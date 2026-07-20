@@ -68,8 +68,8 @@ datasources:
       host: "10.86.112.3"
       port: 3306
       database: "hospital_a_db"
-      username: "Elsayed"
-      password: "12345"
+      username: ""
+      password: ""
 
   hospital_b_db:
     hospital_name: "hospital_b_db"
@@ -78,8 +78,8 @@ datasources:
       host: "10.86.112.5"
       port: 3306
       database: "hospital_b_db"
-      username: "Elsayedb"
-      password: "12345"
+      username: ""
+      password: ""
 
 # ============================================
 # Logging
