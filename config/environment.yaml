@@ -1,0 +1,140 @@
+# ============================================
+# Project Configuration
+# ============================================
+
+project:
+  id: "hospital-data-pipeline-502112"
+  environment: "dev"
+  region: "us-central1"
+
+# ============================================
+# Google Cloud Storage
+# ============================================
+
+gcs:
+  bucket: "healthcare-bucket-22032"
+
+  paths:
+    configs: "config-folder/"
+    libs: "libs/"
+    temp: "temp/"
+    landing: "landing/"
+    staging: "staging/"
+    curated: "curated/"
+    archive: "archive/"
+    logs: "logs/"
+
+# ============================================
+# BigQuery
+# ============================================
+
+bigquery:
+  project: "hospital-data-pipeline-502112"
+  dataset: "temp_dataset"
+
+  tables:
+    audit: "audit_log"
+    logs: "pipeline_logs"
+
+  temporary_bucket: "healthcare-bucket-22032"
+
+# ============================================
+# Spark
+# ============================================
+
+spark:
+  app_name: "HealthcareDataPipeline"
+
+# ============================================
+# JDBC
+# ============================================
+
+jdbc:
+  mysql_driver: "com.mysql.cj.jdbc.Driver"
+  use_ssl: false
+  allow_public_key_retrieval: true
+  fetch_size: 10000
+
+# ============================================
+# Data Sources
+# ============================================
+
+datasources:
+
+  hospital_a_db:
+    hospital_name: "hospital_a_db"
+
+    mysql:
+      host: "10.86.112.3"
+      port: 3306
+      database: "hospital_a_db"
+      username: "Elsayed"
+      password: "12345"
+
+  hospital_b_db:
+    hospital_name: "hospital_b_db"
+
+    mysql:
+      host: "10.86.112.5"
+      port: 3306
+      database: "hospital_b_db"
+      username: "Elsayedb"
+      password: "12345"
+
+# ============================================
+# Logging
+# ============================================
+
+logging:
+  level: "INFO"
+  save_to_gcs: true
+  save_to_bigquery: true
+
+# ============================================
+# Audit
+# ============================================
+
+audit:
+  default_watermark: "1900-01-01 00:00:00"
+
+# ============================================
+# File Formats
+# ============================================
+
+files:
+  landing_format: "json"
+  compression: "none"
+
+# ============================================
+# Pipeline
+# ============================================
+
+pipeline:
+  extraction_window_days: 3
+  archive_existing_files: true
+  overwrite_existing_files: true
+  timestamp_format: "%Y%m%d_%H%M%S"
+
+# ============================================
+# Retry Policy
+# ============================================
+
+retry:
+  max_attempts: 3
+  delay_seconds: 10
+
+# ============================================
+# Scheduler
+# ============================================
+
+scheduler:
+  frequency: "daily"
+  execution_time: "06:00"
+
+# ============================================
+# Performance
+# ============================================
+
+performance:
+  cache_dataframes: false
+  repartition_before_write: 1
