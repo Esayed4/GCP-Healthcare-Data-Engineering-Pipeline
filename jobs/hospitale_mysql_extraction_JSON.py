@@ -1,4 +1,5 @@
 import os
+from pickle import TRUE
 import uuid
 import pandas as pd
 
@@ -18,17 +19,7 @@ from libs.audit import AuditManager
 # Load Configuration Metadata
 # ======================================================
 
-LOAD_CONFIG_DATA = """database,datasource,tablename,loadtype,watermark,is_active,targetpath
-hospital-a-mysql-db,hospital_a_db,encounters,FUll,ModifiedDate,1,hospital-a
-hospital-a-mysql-db,hospital_a_db,patients,FUll,ModifiedDate,1,hospital-a
-hospital-a-mysql-db,hospital_a_db,transactions,FUll,ModifiedDate,1,hospital-a
-hospital-a-mysql-db,hospital_a_db,providers,FUll,,1,hospital-a
-hospital-a-mysql-db,hospital_a_db,departments,FUll,,1,hospital-a
-hospital-b-mysql-db,hospital_b_db,encounters,FUll,ModifiedDate,1,hospital-b
-hospital-b-mysql-db,hospital_b_db,patients,FUll,ModifiedDate,1,hospital-b
-hospital-b-mysql-db,hospital_b_db,transactions,FUll,ModifiedDate,1,hospital-b
-hospital-b-mysql-db,hospital_b_db,providers,FUll,,1,hospital-b
-hospital-b-mysql-db,hospital_b_db,departments,FUll,,1,hospital-b"""
+LOAD_CONFIG_DATA = pd.read_csv("config/load_config.csv",header=TRUE)
 
 
 def run_pipeline(config_path="config-folder/environment.yaml"):
