@@ -179,7 +179,6 @@ GCP-Healthcare-Data-Engineering-Pipeline/
 - Full and incremental loading
 - Data lake and data warehouse architecture
 - Cloud Composer and Airflow
-- CI/CD with Cloud Build
 - IAM and service accounts
 - Data quality
 - Audit logging
