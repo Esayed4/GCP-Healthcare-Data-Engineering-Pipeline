@@ -2,6 +2,8 @@
 
 An end-to-end healthcare data engineering pipeline built on Google Cloud using Cloud SQL, Cloud Composer, Dataproc, PySpark, Google Cloud Storage, BigQuery, and Cloud Build. The project integrates data from multiple hospital systems and processes it through Bronze, Silver, and Gold layers.
 
+<img width="1535" height="1024" alt="Image" src="https://github.com/user-attachments/assets/9712bd15-0fa3-4c88-ad03-7f432524c73c" />
+
 ## Project Overview
 
 Healthcare organizations often have data distributed across multiple hospital systems with different schemas and formats.
