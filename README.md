@@ -16,7 +16,6 @@ The pipeline provides:
 - Data cleaning and standardization
 - Analytics-ready datasets
 - Workflow orchestration
-- CI/CD deployment
 - Audit logging
 - Data quality validation
 - IAM and security-aware design
@@ -31,7 +30,6 @@ The pipeline provides:
 | Google Cloud Storage | Data lake storage |
 | BigQuery | Data warehouse and analytics |
 | Cloud Composer | Workflow orchestration with Airflow |
-| Cloud Build | CI/CD and automated deployment |
 | IAM & Service Accounts | Access control and security |
 | GitHub | Source control |
 
@@ -75,7 +73,7 @@ Used for tables where only new or recently modified records need to be processed
 
 This approach helps reduce unnecessary data movement and processing when working with larger datasets.
 
-## Orchestration and CI/CD
+## Orchestration  
 
 ### Cloud Composer
 
@@ -89,16 +87,6 @@ It manages:
 - BigQuery transformations
 - Error handling
 
-### Cloud Build
-
-Cloud Build provides CI/CD automation.
-
-When code changes are pushed to GitHub, Cloud Build can automatically deploy updated:
-
-- Airflow DAGs
-- PySpark jobs
-- Python libraries
-- Configuration files
 
 ## Data Quality and Audit Logging
 
@@ -135,7 +123,6 @@ The project follows security best practices for sensitive healthcare data:
 - IAM-based access control
 - Least-privilege permissions
 - Service accounts for workloads
-- Encryption
 - Controlled access to sensitive data
 - Data masking or tokenization where required
 
@@ -145,35 +132,44 @@ The project follows security best practices for sensitive healthcare data:
 
 ```text
 GCP-Healthcare-Data-Engineering-Pipeline/
-|
+│
 ├── README.md
-├── cloudbuild.yaml
-|
-├── dags/
-|   └── healthcare_pipeline_dag.py
-|
-├── jobs/
-|   └── hospital_mysql_extraction.py
-|
-├── libs/
-|   ├── archive.py
-|   ├── audit.py
-|   ├── config.py
-|   ├── GCSCSVReader.py
-|   ├── GCSJsonWriter.py
-|   ├── GCSParquetWriter.py
-|   ├── logger.py
-|   └── mysql_reader.py
-|
+│
 ├── config/
-|   └── environment.yaml
-|
+│   ├── audit_table_ddl.sql
+│   ├── environment.yaml
+│   └── load_config.csv
+│
+├── dags/
+│   ├── bq_dag.py
+│   ├── parent_dag.py
+│   └── pyspark_dag.py
+│
+├── data/
+│   ├── claims/
+│   ├── hospital-a/
+│   ├── hospital-b/
+│   └── cptcodes.csv
+│
+├── jobs/
+│   ├── csv_files_extraction_json.py
+│   └── hospitale_mysql_extraction_JSON.py
+│
+├── libs/
+│   ├── archive.py
+│   ├── audit.py
+│   ├── config.py
+│   ├── GCSCSVReader.py
+│   ├── GCSJsonWriter.py
+│   ├── GCSParquetWriter.py
+│   ├── logger.py
+│   └── mysql_reader.py
+│
 └── sql/
-    ├── bronze/
-    ├── silver/
-    └── gold/
+    ├── Bronze layer create external tables.sql
+    ├── silver.sql
+    └── gold.sql
 ```
-
 ## Key Concepts Demonstrated
 ```text 
 - End-to-end data engineering
